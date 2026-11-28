@@ -31,11 +31,11 @@ const TrashBin: React.FC = () => {
   const sortedTrash = [...trash].sort((a, b) => new Date(b.deletedDate).getTime() - new Date(a.deletedDate).getTime());
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+    <div className="p-4 md:p-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <Archive className="text-orange-600"/> Trash & Recovery
+            <Archive className="text-orange-600" /> Trash & Recovery
           </h1>
           <p className="text-gray-500 text-sm">Recover deleted items or remove them permanently.</p>
         </div>
@@ -50,7 +50,7 @@ const TrashBin: React.FC = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-sm min-w-[560px]">
               <thead className="bg-gray-50 text-gray-500 font-semibold border-b border-gray-200">
                 <tr>
                   <th className="p-4">Type</th>
@@ -63,11 +63,10 @@ const TrashBin: React.FC = () => {
                 {sortedTrash.map((item) => (
                   <tr key={item.id} className="hover:bg-red-50/10 transition-colors">
                     <td className="p-4">
-                      <span className={`px-2 py-1 rounded text-xs font-bold border ${
-                        item.type === 'Batch' ? 'bg-orange-100 text-orange-800 border-orange-200' :
+                      <span className={`px-2 py-1 rounded text-xs font-bold border ${item.type === 'Batch' ? 'bg-orange-100 text-orange-800 border-orange-200' :
                         item.type === 'Sale' ? 'bg-green-100 text-green-800 border-green-200' :
-                        'bg-blue-100 text-blue-800 border-blue-200'
-                      }`}>
+                          'bg-blue-100 text-blue-800 border-blue-200'
+                        }`}>
                         {item.type}
                       </span>
                     </td>
@@ -80,19 +79,19 @@ const TrashBin: React.FC = () => {
                     </td>
                     <td className="p-4 text-right">
                       <div className="flex justify-end gap-2">
-                        <button 
+                        <button
                           onClick={() => handleRestore(item.id)}
                           className="flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 hover:bg-green-100 border border-green-200 rounded-lg text-xs font-bold transition-colors"
                           title="Restore Item"
                         >
-                          <RotateCcw size={14}/> Restore
+                          <RotateCcw size={14} /> Restore
                         </button>
-                        <button 
+                        <button
                           onClick={() => handleDeleteForever(item.id)}
                           className="flex items-center gap-1 px-3 py-1.5 bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 rounded-lg text-xs font-bold transition-colors"
                           title="Delete Forever"
                         >
-                          <AlertOctagon size={14}/> Delete
+                          <AlertOctagon size={14} /> Delete
                         </button>
                       </div>
                     </td>

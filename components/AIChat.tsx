@@ -247,7 +247,7 @@ const AIChat: React.FC = () => {
 
   // --- RENDER: CHAT SCREEN ---
   return (
-    <div className="p-4 md:p-6 h-full flex flex-col max-h-[calc(100vh-64px)]">
+    <div className="p-3 md:p-6 h-full flex flex-col max-h-[calc(100dvh-64px)]">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2 shrink-0">
         <h1 className="text-lg md:text-2xl font-bold text-gray-800 flex items-center gap-2">
           <Bot className="text-orange-600"/> Ask Poultry Expert AI
@@ -386,7 +386,7 @@ const AIChat: React.FC = () => {
         )}
 
         {/* Input Area */}
-        <div className="p-4 bg-white border-t border-gray-200 shrink-0">
+        <div className="p-3 md:p-4 bg-white border-t border-gray-200 shrink-0">
           <div className="flex gap-2 items-center">
             {/* File Input */}
             <input 
@@ -399,7 +399,7 @@ const AIChat: React.FC = () => {
             />
             <button 
                 onClick={() => fileInputRef.current?.click()}
-                className="text-gray-400 hover:text-orange-600 p-2 hover:bg-orange-50 rounded-full transition-colors"
+                className="text-gray-400 hover:text-orange-600 p-2 hover:bg-orange-50 rounded-full transition-colors shrink-0"
                 title="Attach Image or Doc"
             >
                 <Paperclip size={20} />
@@ -411,12 +411,12 @@ const AIChat: React.FC = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={`Type your question...`}
-              className="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="flex-1 min-w-0 p-2.5 md:p-3 text-sm md:text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
             />
             <button 
               onClick={handleSend}
               disabled={isLoading || (!input.trim() && selectedFiles.length === 0)}
-              className="bg-orange-600 hover:bg-orange-700 text-white p-3 rounded-lg disabled:opacity-50 transition-colors"
+              className="bg-orange-600 hover:bg-orange-700 text-white p-2.5 md:p-3 rounded-lg disabled:opacity-50 transition-colors shrink-0"
             >
               <Send size={20} />
             </button>

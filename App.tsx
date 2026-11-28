@@ -52,7 +52,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-screen flex items-center justify-center bg-gray-100 p-4">
+        <div className="h-[100dvh] flex items-center justify-center bg-gray-100 p-4">
           <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
             <h1 className="text-2xl font-bold text-red-600 mb-4">Something went wrong</h1>
             <p className="text-gray-600 mb-6">
@@ -102,13 +102,13 @@ const App: React.FC = () => {
   };
 
   if (isLoading || (isAuthenticated && isDataLoading)) {
-    return <div className="h-screen flex items-center justify-center bg-gray-100">Loading...</div>;
+    return <div className="h-[100dvh] flex items-center justify-center bg-gray-100">Loading...</div>;
   }
 
   return (
     <ErrorBoundary>
       <HashRouter>
-        <React.Suspense fallback={<div className="h-screen flex items-center justify-center">Loading components...</div>}>
+        <React.Suspense fallback={<div className="h-[100dvh] flex items-center justify-center">Loading components...</div>}>
         <Routes>
           {/* Public Routes */}
           <Route path="/login" element={!isAuthenticated ? <Login /> : <Navigate to="/" />} />

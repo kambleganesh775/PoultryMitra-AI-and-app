@@ -77,9 +77,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
       {/* Sidebar Container */}
       <div className={`
-        fixed inset-y-0 left-0 z-50 w-64 bg-orange-900 text-orange-50 shadow-xl transform transition-transform duration-300 ease-in-out flex flex-col
+        fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-orange-900 text-orange-50 shadow-xl transform transition-transform duration-300 ease-in-out flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]
         ${isOpen ? 'translate-x-0' : '-translate-x-full'} 
-        md:translate-x-0
+        md:translate-x-0 md:max-w-none md:pt-0 md:pb-0
       `}>
         <div className="p-6 border-b border-orange-800 flex justify-between items-center">
           <div className="flex items-center gap-3">

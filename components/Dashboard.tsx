@@ -97,19 +97,19 @@ const Dashboard: React.FC = () => {
         </div>
         
         {/* Location Selector */}
-        <div className="flex items-center gap-2 bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
-            <MapPin size={18} className="text-orange-600" aria-hidden="true"/>
+        <div className="flex items-center gap-2 bg-white p-2 rounded-lg border border-gray-200 shadow-sm w-full md:w-auto">
+            <MapPin size={18} className="text-orange-600 shrink-0" aria-hidden="true"/>
             <select 
                 value={location}
                 onChange={handleLocationChange}
                 aria-label="Select Location"
-                className="bg-transparent text-sm font-semibold text-gray-700 focus:outline-none cursor-pointer"
+                className="bg-transparent text-sm font-semibold text-gray-700 focus:outline-none cursor-pointer flex-1 min-w-0"
             >
                 {INDIAN_LOCATIONS.map(loc => (
                     <option key={loc} value={loc}>{loc}</option>
                 ))}
             </select>
-            <button onClick={() => fetchWeather()} className="p-1 hover:bg-gray-100 rounded-full text-gray-400 hover:text-orange-600" aria-label="Refresh Weather" title="Refresh Weather">
+            <button onClick={() => fetchWeather()} className="p-1 hover:bg-gray-100 rounded-full text-gray-400 hover:text-orange-600 shrink-0" aria-label="Refresh Weather" title="Refresh Weather">
                 <RefreshCw size={14} aria-hidden="true" className={weatherLoading ? 'animate-spin' : ''}/>
             </button>
         </div>
@@ -117,9 +117,9 @@ const Dashboard: React.FC = () => {
       
       {/* Weather & Advice Widget */}
       {weatherData && (
-          <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-4 md:p-5 text-white shadow-md flex flex-col md:flex-row gap-6 items-center animate-in fade-in">
-              <div className="flex items-center gap-4 border-r border-blue-400/50 pr-6 shrink-0">
-                  <CloudSun size={42} className="text-yellow-300"/>
+          <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-4 md:p-5 text-white shadow-md flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center animate-in fade-in">
+              <div className="flex items-center gap-4 border-b md:border-b-0 md:border-r border-blue-400/50 pb-4 md:pb-0 md:pr-6 w-full md:w-auto shrink-0">
+                  <CloudSun size={42} className="text-yellow-300 shrink-0"/>
                   <div>
                       <p className="text-3xl font-bold">{weatherData.temp}</p>
                       <p className="text-sm text-blue-100 flex items-center gap-2">
@@ -128,11 +128,11 @@ const Dashboard: React.FC = () => {
                       <p className="text-xs text-blue-200">{weatherData.condition}</p>
                   </div>
               </div>
-              <div className="flex-1">
-                  <h3 className="font-bold text-blue-100 text-sm uppercase mb-1 flex items-center gap-2">
+              <div className="flex-1 w-full">
+                  <h3 className="font-bold text-blue-100 text-sm uppercase mb-2 flex items-center gap-2">
                       <Thermometer size={14}/> Live Farm Advisory
                   </h3>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                       <div className="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
                            <p className="text-xs text-blue-200 font-bold mb-1">🐣 Brooding Tip</p>
                            <p className="text-sm">{weatherData.broodingTip}</p>
@@ -147,33 +147,33 @@ const Dashboard: React.FC = () => {
       )}
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
-          <div className="bg-blue-100 p-3 rounded-full text-blue-600 shrink-0"><Egg size={24} /></div>
-          <div>
-            <p className="text-sm text-gray-500">Live Birds</p>
-            <p className="text-2xl font-bold">{stats.totalChicks}</p>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div className="bg-white p-3.5 md:p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-3 md:gap-4">
+          <div className="bg-blue-100 p-2.5 md:p-3 rounded-full text-blue-600 shrink-0"><Egg size={20} /></div>
+          <div className="min-w-0">
+            <p className="text-xs md:text-sm text-gray-500 truncate">Live Birds</p>
+            <p className="text-lg md:text-2xl font-bold">{stats.totalChicks}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
-          <div className="bg-red-100 p-3 rounded-full text-red-600 shrink-0"><AlertTriangle size={24} /></div>
-          <div>
-            <p className="text-sm text-gray-500">Total Mortality</p>
-            <p className="text-2xl font-bold">{stats.mortality}</p>
+        <div className="bg-white p-3.5 md:p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-3 md:gap-4">
+          <div className="bg-red-100 p-2.5 md:p-3 rounded-full text-red-600 shrink-0"><AlertTriangle size={20} /></div>
+          <div className="min-w-0">
+            <p className="text-xs md:text-sm text-gray-500 truncate">Mortality</p>
+            <p className="text-lg md:text-2xl font-bold">{stats.mortality}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
-          <div className="bg-green-100 p-3 rounded-full text-green-600 shrink-0"><IndianRupee size={24} /></div>
-          <div>
-            <p className="text-sm text-gray-500">Total Sales</p>
-            <p className="text-2xl font-bold">₹ {stats.revenue.toLocaleString()}</p>
+        <div className="bg-white p-3.5 md:p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-3 md:gap-4">
+          <div className="bg-green-100 p-2.5 md:p-3 rounded-full text-green-600 shrink-0"><IndianRupee size={20} /></div>
+          <div className="min-w-0">
+            <p className="text-xs md:text-sm text-gray-500 truncate">Total Sales</p>
+            <p className="text-lg md:text-2xl font-bold truncate">₹ {stats.revenue.toLocaleString()}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
-          <div className="bg-orange-100 p-3 rounded-full text-orange-600 shrink-0"><IndianRupee size={24} /></div>
-          <div>
-            <p className="text-sm text-gray-500">Total Expenses</p>
-            <p className="text-2xl font-bold">₹ {stats.expense.toLocaleString()}</p>
+        <div className="bg-white p-3.5 md:p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-3 md:gap-4">
+          <div className="bg-orange-100 p-2.5 md:p-3 rounded-full text-orange-600 shrink-0"><IndianRupee size={20} /></div>
+          <div className="min-w-0">
+            <p className="text-xs md:text-sm text-gray-500 truncate">Expenses</p>
+            <p className="text-lg md:text-2xl font-bold truncate">₹ {stats.expense.toLocaleString()}</p>
           </div>
         </div>
       </div>

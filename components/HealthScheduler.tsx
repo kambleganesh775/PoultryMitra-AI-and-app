@@ -172,10 +172,10 @@ const HealthScheduler: React.FC = () => {
   const stats = getBatchStats();
 
   return (
-    <div className="p-6">
+    <div className="p-4 md:p-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Vaccine & Health Scheduler</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-800">Vaccine & Health Scheduler</h1>
             <p className="text-gray-500 text-sm">Track vaccinations and treatments per flock</p>
           </div>
           
@@ -251,7 +251,7 @@ const HealthScheduler: React.FC = () => {
                            </div>
                            <button 
                              onClick={() => { setActiveModal('treatment'); setRecordForm({...recordForm, type: 'Medicine', name: ''}); }}
-                             className="ml-auto bg-orange-100 text-orange-700 hover:bg-orange-200 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2"
+                             className="w-full sm:w-auto sm:ml-auto bg-orange-100 text-orange-700 hover:bg-orange-200 px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2"
                            >
                                <Plus size={16}/> Add Treatment
                            </button>
@@ -260,14 +260,14 @@ const HealthScheduler: React.FC = () => {
 
                   {/* Vaccination Table */}
                   <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                      <div className="bg-blue-50 px-6 py-4 border-b border-blue-100 flex justify-between items-center">
-                          <h2 className="text-lg font-bold text-blue-900 flex items-center gap-2">
+                      <div className="bg-blue-50 px-4 md:px-6 py-4 border-b border-blue-100 flex justify-between items-center gap-2">
+                          <h2 className="text-base md:text-lg font-bold text-blue-900 flex items-center gap-2">
                               <Syringe size={20} /> Vaccination Schedule
                           </h2>
-                          <span className="text-xs text-blue-600 font-medium bg-blue-100 px-2 py-1 rounded">Auto-Calculated</span>
+                          <span className="text-xs text-blue-600 font-medium bg-blue-100 px-2 py-1 rounded shrink-0">Auto-Calculated</span>
                       </div>
                       <div className="overflow-x-auto">
-                          <table className="w-full text-left text-sm">
+                          <table className="w-full text-left text-sm min-w-[580px]">
                               <thead className="bg-gray-50 text-gray-500 font-medium border-b border-gray-200">
                                   <tr>
                                       <th className="p-4">Schedule Age</th>

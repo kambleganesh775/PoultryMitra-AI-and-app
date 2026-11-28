@@ -178,8 +178,8 @@ const GuidesSection: React.FC = () => {
                             </div>
                         )}
 
-                         <div className="bg-white rounded-lg border border-gray-200 overflow-hidden flex-1">
-                             <table className="w-full text-sm">
+                         <div className="bg-white rounded-lg border border-gray-200 overflow-x-auto flex-1">
+                             <table className="w-full text-sm min-w-[340px]">
                                 <thead className="bg-gray-100 text-gray-700">
                                     <tr><th className="p-3 text-left">Week</th><th className="p-3 text-left">Temp (°F)</th><th className="p-3 text-left">Observation</th></tr>
                                 </thead>

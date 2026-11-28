@@ -194,21 +194,21 @@ const SalesProfitCalculator: React.FC = React.memo(() => {
   const displayData = projectionView === 'weekly' ? projectionData : getMonthlyData();
 
   return (
-    <main className="p-6" aria-label="Sales and Profit Calculator">
+    <main className="p-4 md:p-6" aria-label="Sales and Profit Calculator">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
-        <h1 className="text-2xl font-bold text-gray-800">Sales & Profit Calculator</h1>
+        <h1 className="text-xl md:text-2xl font-bold text-gray-800">Sales & Profit Calculator</h1>
         
         {/* Top Tabs */}
-        <div className="bg-gray-200 p-1 rounded-lg flex items-center">
+        <div className="bg-gray-200 p-1 rounded-lg flex items-center w-full md:w-auto">
             <button 
                 onClick={() => setActiveTab('instant')}
-                className={`px-4 py-2 rounded-md text-sm font-semibold flex items-center gap-2 transition-all ${activeTab === 'instant' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
+                className={`flex-1 md:flex-none justify-center px-3 md:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${activeTab === 'instant' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
             >
                 <Calculator size={16} /> Instant Analysis
             </button>
             <button 
                 onClick={() => setActiveTab('projection')}
-                className={`px-4 py-2 rounded-md text-sm font-semibold flex items-center gap-2 transition-all ${activeTab === 'projection' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
+                className={`flex-1 md:flex-none justify-center px-3 md:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${activeTab === 'projection' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600 hover:text-gray-800'}`}
             >
                 <TrendingUp size={16} /> Growth Projection
             </button>
@@ -499,7 +499,7 @@ const SalesProfitCalculator: React.FC = React.memo(() => {
 
                 {/* Data Table */}
                 <div className="overflow-x-auto rounded-lg border border-gray-200">
-                    <table className="w-full text-sm text-left">
+                    <table className="w-full text-sm text-left min-w-[600px]">
                         <thead className="bg-orange-50 text-orange-900 font-semibold">
                             <tr>
                                 <th className="p-3">{projectionView === 'weekly' ? 'Week' : 'Month'}</th>

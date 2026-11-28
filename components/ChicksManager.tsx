@@ -960,14 +960,14 @@ const ChicksManager: React.FC = () => {
       
       {/* REPORTS MODAL */}
       {activeModal === 'reports' && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl h-[80vh] flex flex-col m-4">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-2 sm:p-4">
+            <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl h-[88dvh] sm:h-[80vh] flex flex-col">
                 {/* Modal Header */}
-                <div className="p-4 border-b border-gray-200 flex justify-between items-center bg-gray-50 rounded-t-xl">
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-gray-800">
+                <div className="p-3 sm:p-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2 bg-gray-50 rounded-t-xl">
+                    <h3 className="text-base sm:text-xl font-bold flex items-center gap-2 text-gray-800">
                         <BarChart2 className="text-orange-600"/> Flock Reports & Summary
                     </h3>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 sm:gap-3 ml-auto">
                          {/* Export Buttons */}
                         <button 
                             onClick={() => handleExportReport('excel')}
@@ -1005,14 +1005,14 @@ const ChicksManager: React.FC = () => {
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto p-6 bg-gray-50">
+                <div className="flex-1 overflow-y-auto p-3 sm:p-6 bg-gray-50">
                     {reportTab === 'inventory' && (
                         <div className="space-y-8">
                             {/* Chicks Section */}
                             <div>
                                 <h4 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><Egg size={20} className="text-yellow-500"/> Chick Stage (0-8 Weeks)</h4>
-                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-                                    <table className="w-full text-sm text-left">
+                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                                    <table className="w-full text-sm text-left min-w-[420px]">
                                         <thead className="bg-yellow-50 text-yellow-900 border-b border-yellow-100">
                                             <tr>
                                                 <th className="p-3">Age (Week)</th>
@@ -1041,8 +1041,8 @@ const ChicksManager: React.FC = () => {
                             {/* Adults Section */}
                             <div>
                                 <h4 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><Bird size={20} className="text-blue-500"/> Adult Stage (2+ Months)</h4>
-                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-                                    <table className="w-full text-sm text-left">
+                                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                                    <table className="w-full text-sm text-left min-w-[420px]">
                                         <thead className="bg-blue-50 text-blue-900 border-b border-blue-100">
                                             <tr>
                                                 <th className="p-3">Age (Month)</th>
@@ -1071,8 +1071,8 @@ const ChicksManager: React.FC = () => {
                     )}
 
                     {reportTab === 'financial' && (
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-                             <table className="w-full text-sm text-left">
+                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                             <table className="w-full text-sm text-left min-w-[480px]">
                                 <thead className="bg-green-50 text-green-900 border-b border-green-100">
                                     <tr>
                                         <th className="p-4">Month</th>

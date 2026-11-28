@@ -230,16 +230,16 @@ const Transactions: React.FC = () => {
   }
 
   return (
-    <div className="p-6">
-       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+    <div className="p-4 md:p-6">
+       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
          <div>
-             <h1 className="text-2xl font-bold text-gray-800">Transactions & Accounts</h1>
+             <h1 className="text-xl md:text-2xl font-bold text-gray-800">Transactions & Accounts</h1>
              <p className="text-gray-500 text-sm">Financial logs and reports</p>
          </div>
          
          {/* Filter Controls */}
-         <div className="flex flex-wrap items-center gap-2 bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
-            <Filter size={16} className="ml-2 text-gray-400"/>
+         <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-lg border border-gray-200 shadow-sm w-full md:w-auto">
+            <Filter size={16} className="ml-1 text-gray-400 shrink-0"/>
             <button 
                 onClick={() => setTimeFilter('all')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${timeFilter === 'all' ? 'bg-gray-800 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
@@ -279,19 +279,19 @@ const Transactions: React.FC = () => {
             
             {/* Custom Range Inputs */}
             {timeFilter === 'custom' && (
-                <div className="flex items-center gap-2 ml-2 animate-in slide-in-from-left-2 border-l pl-2 border-gray-200">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-2 animate-in slide-in-from-left-2 border-t sm:border-t-0 sm:border-l pt-2 sm:pt-0 sm:pl-2 border-gray-200">
                     <input 
                         type="date" 
                         value={customStartDate} 
                         onChange={e => setCustomStartDate(e.target.value)}
-                        className="text-xs border rounded p-1"
+                        className="text-xs border rounded p-1.5 flex-1 sm:flex-none"
                     />
                     <span className="text-gray-400 text-xs">-</span>
                     <input 
                         type="date" 
                         value={customEndDate} 
                         onChange={e => setCustomEndDate(e.target.value)}
-                        className="text-xs border rounded p-1"
+                        className="text-xs border rounded p-1.5 flex-1 sm:flex-none"
                     />
                 </div>
             )}
@@ -317,23 +317,23 @@ const Transactions: React.FC = () => {
        </div>
 
        {/* Tabs & Exports */}
-       <div className="flex flex-col md:flex-row justify-between items-end md:items-center border-b border-gray-200 mb-4 gap-4">
-           <div className="flex gap-4">
+       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-gray-200 mb-4 gap-3">
+           <div className="flex gap-4 w-full md:w-auto">
                 <button 
                     onClick={() => setActiveTab('sales')}
-                    className={`pb-2 px-4 font-medium text-sm transition-colors ${activeTab === 'sales' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-gray-500'}`}
+                    className={`pb-2 px-3 md:px-4 font-medium text-sm transition-colors ${activeTab === 'sales' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-gray-500'}`}
                 >
                     Sales History
                 </button>
                 <button 
                     onClick={() => setActiveTab('expenses')}
-                    className={`pb-2 px-4 font-medium text-sm transition-colors ${activeTab === 'expenses' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-gray-500'}`}
+                    className={`pb-2 px-3 md:px-4 font-medium text-sm transition-colors ${activeTab === 'expenses' ? 'text-orange-600 border-b-2 border-orange-600' : 'text-gray-500'}`}
                 >
                     Expense Log
                 </button>
            </div>
            
-           <div className="flex gap-2 mb-2">
+           <div className="flex gap-2 mb-2 w-full md:w-auto justify-end">
                 <button 
                     onClick={handleExportExcel}
                     className="flex items-center gap-1 px-3 py-1.5 bg-green-50 text-green-700 hover:bg-green-100 rounded text-xs font-semibold border border-green-200 transition-colors"
@@ -350,9 +350,9 @@ const Transactions: React.FC = () => {
        </div>
 
        {/* Table Area */}
-       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[400px]">
+       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto min-h-[300px]">
            {activeTab === 'sales' ? (
-               <table className="w-full text-left text-sm">
+               <table className="w-full text-left text-sm min-w-[650px]">
                    <thead className="bg-gray-50 text-gray-500 border-b">
                        <tr>
                            <th className="p-4 font-medium">Date</th>
@@ -399,7 +399,7 @@ const Transactions: React.FC = () => {
                    </tbody>
                </table>
            ) : (
-                <table className="w-full text-left text-sm">
+                <table className="w-full text-left text-sm min-w-[540px]">
                    <thead className="bg-gray-50 text-gray-500 border-b">
                        <tr>
                            <th className="p-4 font-medium">Date</th>

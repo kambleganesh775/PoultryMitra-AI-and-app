@@ -168,15 +168,15 @@ const InvoiceManager: React.FC = () => {
   const sortedInvoices = [...invoices].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+    <div className="p-4 md:p-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
         <div>
-            <h1 className="text-2xl font-bold text-gray-800">Invoice & Billing</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-800">Invoice & Billing</h1>
             <p className="text-gray-500 text-sm">Manage Invoices, Payments & Tax</p>
         </div>
         <button 
             onClick={() => setActiveTab(activeTab === 'list' ? 'create' : 'list')}
-            className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm font-medium"
+            className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg flex items-center justify-center gap-2 shadow-sm font-medium"
         >
             {activeTab === 'list' ? <><Plus size={18}/> New Invoice</> : 'Back to List'}
         </button>
@@ -193,11 +193,11 @@ const InvoiceManager: React.FC = () => {
                     </div>
                 )}
                 {sortedInvoices.map(inv => (
-                    <div key={inv.id} className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="flex justify-between items-start mb-4">
+                    <div key={inv.id} className="bg-white p-4 md:p-5 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
                             <div>
-                                <div className="flex items-center gap-2">
-                                    <h3 className="font-bold text-lg text-gray-800">{inv.customerName}</h3>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h3 className="font-bold text-base md:text-lg text-gray-800">{inv.customerName}</h3>
                                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
                                         inv.status === 'Paid' ? 'bg-green-100 text-green-700 border-green-200' :
                                         inv.status === 'Overdue' ? 'bg-red-100 text-red-700 border-red-200' :
@@ -214,13 +214,13 @@ const InvoiceManager: React.FC = () => {
                                 </div>
                                 <p className="text-xs text-gray-500">#{inv.invoiceNumber} • {inv.date}</p>
                             </div>
-                            <div className="text-right">
-                                <p className="text-xl font-bold text-gray-900">₹ {inv.totalAmount.toLocaleString()}</p>
+                            <div className="sm:text-right">
+                                <p className="text-lg md:text-xl font-bold text-gray-900">₹ {inv.totalAmount.toLocaleString()}</p>
                                 <p className="text-xs text-gray-500">Due: {inv.dueDate}</p>
                             </div>
                         </div>
                         
-                        <div className="flex justify-between items-center pt-4 border-t border-gray-100">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-4 border-t border-gray-100">
                             <div className="text-xs text-gray-500">
                                 Paid: <span className="font-semibold text-green-600">₹ {inv.amountPaid.toLocaleString()}</span>
                                 {inv.totalAmount - inv.amountPaid > 0 && (

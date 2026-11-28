@@ -257,17 +257,17 @@ const ResourceManager: React.FC = () => {
   }
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+    <div className="p-4 md:p-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <div>
-            <h1 className="text-2xl font-bold text-gray-800">Resources & Inventory</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-800">Resources & Inventory</h1>
             <p className="text-gray-500 text-sm">Manage Feed, Meds, and Consumption</p>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-3 items-center">
+        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center w-full md:w-auto">
             {/* Export Buttons */}
             {activeTab !== 'others' && (
-                <div className="flex bg-white rounded-lg shadow-sm border border-gray-200 p-0.5">
+                <div className="flex bg-white rounded-lg shadow-sm border border-gray-200 p-0.5 self-start sm:self-auto">
                     <button 
                         onClick={handleExportExcel}
                         className="p-2 text-green-700 hover:bg-green-50 rounded tooltip flex items-center gap-1 text-xs font-semibold"
@@ -286,22 +286,22 @@ const ResourceManager: React.FC = () => {
                 </div>
             )}
 
-            <div className="flex bg-gray-200 rounded-lg p-1">
+            <div className="flex bg-gray-200 rounded-lg p-1 w-full sm:w-auto overflow-x-auto">
                 <button 
                     onClick={() => setActiveTab('feed')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'feed' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
+                    className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 md:px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${activeTab === 'feed' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
                 >
                     <Package size={16}/> Feed
                 </button>
                 <button 
                     onClick={() => setActiveTab('health')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'health' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
+                    className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 md:px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${activeTab === 'health' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
                 >
                     <Syringe size={16}/> Health
                 </button>
                 <button 
                     onClick={() => setActiveTab('others')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'others' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
+                    className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 md:px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${activeTab === 'others' ? 'bg-white text-orange-700 shadow-sm' : 'text-gray-600'}`}
                 >
                     <Zap size={16}/> Others
                 </button>
@@ -317,8 +317,8 @@ const ResourceManager: React.FC = () => {
                     const isLowStock = item.quantity <= (item.lowStockThreshold || 0);
                     return (
                     <div key={item.id} className={`bg-white p-5 rounded-xl border shadow-sm flex flex-col justify-between relative overflow-hidden transition-all group ${isLowStock ? 'border-red-300 ring-2 ring-red-100' : 'border-gray-200 hover:border-orange-200'}`}>
-                        {/* Edit/Delete Actions */}
-                        <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 p-1 rounded-lg backdrop-blur-sm">
+                        {/* Edit/Delete Actions - visible on touch devices, hover on desktop */}
+                        <div className="absolute top-3 right-3 flex gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity bg-white/90 p-1 rounded-lg backdrop-blur-sm shadow-sm md:shadow-none">
                             <button 
                                 onClick={(e) => { e.stopPropagation(); handleEditClick(item); }}
                                 className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md"
@@ -388,19 +388,19 @@ const ResourceManager: React.FC = () => {
             </div>
 
             {/* Quick Actions */}
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                  <button 
                     onClick={() => {
                         setNewItem({ ...newItem, type: activeTab === 'feed' ? 'Feed' : 'Medicine', unit: activeTab === 'feed' ? 'kg' : 'ml', threshold: 10 });
                         setShowAddModal(true);
                     }}
-                    className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg flex items-center gap-2 shadow-sm font-medium"
+                    className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white px-5 py-3 rounded-lg flex items-center justify-center gap-2 shadow-sm font-medium"
                 >
                     <Plus size={18} /> Purchase / Add Stock
                 </button>
                 <button 
                     onClick={() => setShowConsumeModal(true)}
-                    className="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-6 py-3 rounded-lg flex items-center gap-2 shadow-sm font-medium"
+                    className="w-full sm:w-auto bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-5 py-3 rounded-lg flex items-center justify-center gap-2 shadow-sm font-medium"
                 >
                     <Minus size={18} /> Record Usage
                 </button>
@@ -466,7 +466,7 @@ const ResourceManager: React.FC = () => {
           /* OTHERS TAB (EXPENSES ONLY) */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-1">
-                  <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm sticky top-6">
+                  <div className="bg-white p-5 md:p-6 rounded-xl border border-gray-200 shadow-sm lg:sticky lg:top-6">
                       <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
                           <Zap className="text-yellow-500"/> Operational Expenses
                       </h2>
