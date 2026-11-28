@@ -1,6 +1,6 @@
 # PoultryMitra AI - Indian Farm Manager (Web & Android App) 🐔🌾
 
-![PoultryMitra Cover](https://github.com/kambleganesh/PoultryMitra-AI/assets/mock/cover.png)
+![PoultryMitra Cover](assets/cover.png)
 
 **PoultryMitra AI** is a comprehensive, offline-first farm management **Web & Android application** purpose-built for the **Indian Poultry Farmer**. Powered by **Google Gemini AI** and packaged for Android with **Capacitor 8**, the app addresses the core challenges of rural poultry farming: volatile market rates, preventable diseases, financial & invoice tracking, and language barriers.
 
