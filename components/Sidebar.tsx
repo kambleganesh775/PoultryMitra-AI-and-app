@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Bird, ThermometerSun, Stethoscope, Calculator, MessageSquareText, TrendingUp, ReceiptIndianRupee, Package, X, Trash2, Download, Upload, Briefcase, ScanLine, FileText } from 'lucide-react';
 import { AppLogo } from './AppLogo';
 import { dataService } from '../services/db';
+import { isNativePlatform, saveAndShareNativeFile, utf8ToBase64 } from '../services/nativeUtils';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -29,13 +30,18 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const handleBackup = async () => {
       try {
           const dataStr = await dataService.exportDatabase();
-          const targetStr = `data:application/json;charset=utf-8,${encodeURIComponent(dataStr)}`;
-          const link = document.createElement('a');
-          link.href = targetStr;
-          link.download = `PoultryMitra_Backup_${new Date().toISOString().split('T')[0]}.json`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          const fileName = `PoultryMitra_Backup_${new Date().toISOString().split('T')[0]}.json`;
+          if (isNativePlatform()) {
+              await saveAndShareNativeFile(fileName, utf8ToBase64(dataStr), 'Save or Share Farm Backup');
+          } else {
+              const targetStr = `data:application/json;charset=utf-8,${encodeURIComponent(dataStr)}`;
+              const link = document.createElement('a');
+              link.href = targetStr;
+              link.download = fileName;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+          }
       } catch (err) {
           console.error("Backup failed", err);
       }

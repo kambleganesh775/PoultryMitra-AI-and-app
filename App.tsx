@@ -3,6 +3,7 @@ import React, { useState, useEffect, Component, ErrorInfo, ReactNode } from 'rea
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import { authService } from './services/db';
+import { initNativeApp } from './services/nativeUtils';
 import { useData } from './hooks/useData';
 import './services/firebaseConfig'; // Load Firebase solely for Analytics presence
 
@@ -84,11 +85,15 @@ const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    const cleanupNative = initNativeApp();
     const unsubscribe = authService.onAuthChange((user) => {
       setIsAuthenticated(!!user);
       setIsLoading(false);
     });
-    return () => unsubscribe();
+    return () => {
+      cleanupNative();
+      unsubscribe();
+    };
   }, []);
 
   const handleLogout = async () => {

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- PoultryMitra Chicken Emblem scaled cleanly inside the 72dp safe zone -->
+    <group
+        android:translateX="24"
+        android:translateY="26"
+        android:scaleX="2.4"
+        android:scaleY="2.4">
+        <!-- Tail Feathers -->
+        <path
+            android:pathData="M4,14c0,-2 1.5,-3 3,-3"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4,11c0,-2 1.5,-3 3,-3"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Body & Head -->
+        <path
+            android:pathData="M7,17.5c0,2 1.5,3 3.5,3h5c2.5,0 4.5,-2 4.5,-4.5v-6"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M20,10v-3a3,3 0,0 0,-6 0v3"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Comb -->
+        <path
+            android:pathData="M14,6.5a2,2 0,1 0,2 -2"
+            android:strokeColor="#FACC15"
+            android:strokeWidth="2.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M16,4.5a2,2 0,1 0,2 -2"
+            android:strokeColor="#FACC15"
+            android:strokeWidth="2.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Beak -->
+        <path
+            android:pathData="M20,9h2l1,1"
+            android:strokeColor="#FACC15"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- Eye -->
+        <path
+            android:pathData="M17,8h0.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

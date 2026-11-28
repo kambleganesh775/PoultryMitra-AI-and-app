@@ -2,6 +2,27 @@
 import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { isNativePlatform, saveAndShareNativeFile } from './nativeUtils';
+
+const saveExcelWorkbook = async (wb: XLSX.WorkBook, fileName: string) => {
+  const fullName = `${fileName}.xlsx`;
+  if (isNativePlatform()) {
+    const base64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+    await saveAndShareNativeFile(fullName, base64, 'Export Excel Report');
+    return;
+  }
+  XLSX.writeFile(wb, fullName);
+};
+
+const savePdfDocument = async (doc: jsPDF, fileName: string) => {
+  const fullName = `${fileName}.pdf`;
+  if (isNativePlatform()) {
+    const dataUri = doc.output('datauristring');
+    await saveAndShareNativeFile(fullName, dataUri, 'Export PDF Report');
+    return;
+  }
+  doc.save(fullName);
+};
 
 export const exportService = {
   /**
@@ -20,8 +41,8 @@ export const exportService = {
     // 3. Append worksheet to workbook
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
-    // 4. Write file
-    XLSX.writeFile(wb, `${fileName}.xlsx`);
+    // 4. Write file (native share/save on Android, browser download on web)
+    void saveExcelWorkbook(wb, fileName);
   },
 
   /**
@@ -53,7 +74,7 @@ export const exportService = {
     });
 
     // Save
-    doc.save(`${fileName}.pdf`);
+    void savePdfDocument(doc, fileName);
   },
 
   /**
@@ -190,6 +211,6 @@ export const exportService = {
     doc.text("Thank you for your business!", pageWidth / 2, pageWidth - 20, { align: 'center' });
     
     // Save
-    doc.save(`Invoice_${invoiceId}.pdf`);
+    void savePdfDocument(doc, `Invoice_${invoiceId}`);
   }
 };
