@@ -4,6 +4,12 @@ node_modules/
 # Production build output
 dist/
 
+# Android binaries and signing keystores (never commit compiled APKs or keys)
+*.apk
+*.aab
+*.jks
+*.keystore
+
 # Local Environment Variables
 .env
 .env.local

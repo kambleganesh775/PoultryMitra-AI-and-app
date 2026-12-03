@@ -58,19 +58,19 @@
 
 ## 📱 Android App & APK Guide
 
-A pre-built debug APK is included at the repository root: [`PoultryMitra-AI.apk`](PoultryMitra-AI.apk) (`android/app/build/outputs/apk/debug/app-debug.apk`).
+Compiled `.apk` files are excluded from Git (`.gitignore`) so private API keys from `.env` are never published in public repositories. In-app, users can also set their own Gemini API key locally via **Sidebar → AI API Key**.
 
-### Install the Pre-Built APK on an Android Phone
-* Transfer `PoultryMitra-AI.apk` to your Android device and open it to install, **or**
+### Install on an Android Phone After Building
+* Transfer the generated `PoultryMitra-AI.apk` (`android/app/build/outputs/apk/debug/app-debug.apk`) to your Android device and open it to install, **or**
 * Connect your phone with **USB Debugging** enabled and run:
   ```powershell
   adb install -r PoultryMitra-AI.apk
   ```
 
-### Rebuild the APK Locally
+### Build the APK Locally
 Requires **Java 21 (JDK)** and **Android SDK (Platform 36 & Build-Tools 36.0.0)**.
 
-* **Windows one-command build** (builds web assets, syncs Capacitor, runs Gradle `assembleDebug`, and updates `PoultryMitra-AI.apk`):
+* **Windows one-command build** (builds web assets, syncs Capacitor, runs Gradle `assembleDebug`, and writes `PoultryMitra-AI.apk` locally):
   ```powershell
   npm run android:apk
   ```
@@ -89,7 +89,7 @@ Requires **Java 21 (JDK)** and **Android SDK (Platform 36 & Build-Tools 36.0.0)*
   ```
 
 ### Automated APK Builds (GitHub Actions)
-The workflow in [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml) automatically builds `app-debug.apk` on pushes to `main`/`master` or manual dispatch. Add `GEMINI_API_KEY` to your repository **Settings → Secrets and variables → Actions** before running the workflow.
+The workflow in [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml) builds `app-debug.apk` on pushes to `main`/`master` or manual dispatch without baking private API keys into public artifacts. Users configure their Gemini API key directly in-app (**Sidebar → AI API Key**).
 
 ---
 

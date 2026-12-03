@@ -1,24 +1,58 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import { GoogleGenAI } from "@google/genai";
 
-// Initialize the AI client lazily to ensure environment variables are loaded
+const GEMINI_KEY_STORAGE_KEY = 'poultrymitra_gemini_api_key';
+
+// Initialize the AI client lazily to ensure environment variables or user-provided keys are loaded
 let aiClient: GoogleGenAI | null = null;
+let cachedApiKey: string | null = null;
+
+export const getStoredGeminiApiKey = (): string => {
+  try {
+    return (typeof localStorage !== 'undefined' && localStorage.getItem(GEMINI_KEY_STORAGE_KEY)) || '';
+  } catch {
+    return '';
+  }
+};
+
+export const setStoredGeminiApiKey = (apiKey: string): void => {
+  const trimmed = apiKey.trim();
+  try {
+    if (typeof localStorage !== 'undefined') {
+      if (trimmed) {
+        localStorage.setItem(GEMINI_KEY_STORAGE_KEY, trimmed);
+      } else {
+        localStorage.removeItem(GEMINI_KEY_STORAGE_KEY);
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  aiClient = null;
+  cachedApiKey = null;
+};
+
+const resolveApiKey = (): string => {
+  return (
+    getStoredGeminiApiKey() ||
+    (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) ||
+    (typeof process !== 'undefined' && process.env?.API_KEY) ||
+    (typeof import.meta.env !== 'undefined' && import.meta.env.VITE_GEMINI_API_KEY) ||
+    (window as any).process?.env?.GEMINI_API_KEY ||
+    (window as any).process?.env?.API_KEY ||
+    ''
+  );
+};
+
+export const hasGeminiApiKey = (): boolean => Boolean(resolveApiKey());
 
 const getAIClient = () => {
-  if (!aiClient) {
-    // Try multiple sources for the API key
-    const key = (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) || 
-                (typeof process !== 'undefined' && process.env?.API_KEY) ||
-                (typeof import.meta.env !== 'undefined' && import.meta.env.VITE_GEMINI_API_KEY) ||
-                (window as any).process?.env?.GEMINI_API_KEY ||
-                (window as any).process?.env?.API_KEY;
-                
+  const key = resolveApiKey();
+  if (!aiClient || cachedApiKey !== key) {
     if (!key) {
-      console.error("Gemini API Key is missing. Please check your environment variables.");
-    } else {
-      console.log("Gemini API Key resolved (length):", key.length);
+      console.warn("Gemini API Key is missing. Set it in Sidebar -> AI API Key or .env.");
     }
-    
+    cachedApiKey = key;
     aiClient = new GoogleGenAI({ apiKey: key || 'MISSING_KEY' });
   }
   return aiClient;
