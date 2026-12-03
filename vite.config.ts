@@ -39,7 +39,7 @@ function localGeminiProxyPlugin(apiKey: string): Plugin {
             const { GoogleGenAI } = requireFromRoot('./node_modules/@google/genai/dist/index.cjs');
             const ai = new GoogleGenAI({ apiKey });
             const response = await ai.models.generateContent({
-              model: parsed.model || 'gemini-2.5-flash-lite',
+              model: parsed.model || 'gemini-3.5-flash-lite',
               contents: parsed.contents,
               config: parsed.config,
             });

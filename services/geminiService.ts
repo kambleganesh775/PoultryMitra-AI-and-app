@@ -81,8 +81,7 @@ export interface WeatherAdvice {
 
 export const askPoultryExpert = async (question: string, attachments: Attachment[] = [], language: string = 'English'): Promise<ExpertResponse> => {
   try {
-    // Set to gemini-2.5-flash-lite for better free-tier rate limits (1500 RPD)
-    const model = 'gemini-2.5-flash-lite'; 
+    const model = 'gemini-3.5-flash-lite'; 
     
     let languageInstruction = "";
     if (language === 'Hindi') {
@@ -188,7 +187,7 @@ export const askPoultryExpert = async (question: string, attachments: Attachment
 
 export const fetchRealTimePrices = async (breed: string, location: string): Promise<MarketPriceResult> => {
   try {
-    const model = 'gemini-2.5-flash-lite';
+    const model = 'gemini-3.5-flash-lite';
     
     const searchQuery = location === 'All India' 
       ? `latest wholesale and retail market prices (in ₹/kg) for ${breed} chicken/poultry in India today state wise`
@@ -233,7 +232,7 @@ export const generateSalesStrategy = async (
   }
 ): Promise<string> => {
   try {
-    const model = 'gemini-2.5-flash-lite';
+    const model = 'gemini-3.5-flash-lite';
     const prompt = `
       You are a Poultry Business Strategist. Provide a very short, actionable plan for a farmer in ${data.location}.
 
@@ -297,9 +296,9 @@ export const generateFarmingImage = async (prompt: string): Promise<string | nul
 
 export const getWeatherAndBroodingAdvice = async (location: string): Promise<WeatherAdvice | null> => {
     try {
-        const model = 'gemini-2.5-flash-lite';
+        const model = 'gemini-3.5-flash-lite';
         const prompt = `
-        Search for the current weather (Temperature in Celsius, Humidity, and Condition) in ${location}.
+        Provide typical current seasonal weather (Temperature in Celsius, Humidity, and Condition) in ${location}, India.
         Based on this weather, provide:
         1. A specific tip for poultry brooding (chick care) right now.
         2. A general tip for adult bird management.
@@ -316,13 +315,21 @@ export const getWeatherAndBroodingAdvice = async (location: string): Promise<Wea
         }
         `;
 
-        const response = await generateContent({
-            model,
-            contents: prompt,
-            config: {
-                tools: [{ googleSearch: {} }]
-            }
-        });
+        let response;
+        try {
+            response = await generateContent({
+                model,
+                contents: prompt,
+                config: {
+                    tools: [{ googleSearch: {} }]
+                }
+            });
+        } catch {
+            response = await generateContent({
+                model,
+                contents: prompt,
+            });
+        }
         
         const text = response.text;
         if(text) {
@@ -352,7 +359,7 @@ export const generateBusinessPlan = async (
     landType: string
 ): Promise<string> => {
     try {
-        const model = 'gemini-2.5-flash-lite';
+        const model = 'gemini-3.5-flash-lite';
         const prompt = `
         You are a Poultry Business Expert for India. Create a low-cost, high-profit business plan.
         
@@ -385,13 +392,13 @@ export const generateBusinessPlan = async (
 
 export const getMarketForecast = async (location: string, breed: string): Promise<string> => {
     try {
-        const model = 'gemini-2.5-flash-lite';
+        const model = 'gemini-3.5-flash-lite';
         const prompt = `
         Act as a Poultry Market Analyst for ${location}, India.
         
         **Task:**
         Analyze the market demand for ${breed} for the next 3 months.
-        Use Google Search to find upcoming festivals (Hindu/Muslim/Christian) in India that affect poultry demand.
+        Include upcoming seasonal festivals (Hindu/Muslim/Christian) in India that affect poultry demand.
 
         **Output Format (Markdown):**
         1. **📊 Demand Radar:** Is demand High, Medium, or Low currently?
@@ -400,13 +407,21 @@ export const getMarketForecast = async (location: string, breed: string): Promis
         4. **🤝 Buyer Types:** List 3 types of buyers the farmer should contact (e.g. Dhaba, Whole-seller, Retailer) specific to ${breed}.
         `;
 
-        const response = await generateContent({
-            model,
-            contents: prompt,
-            config: {
-                tools: [{ googleSearch: {} }]
-            }
-        });
+        let response;
+        try {
+            response = await generateContent({
+                model,
+                contents: prompt,
+                config: {
+                    tools: [{ googleSearch: {} }]
+                }
+            });
+        } catch {
+            response = await generateContent({
+                model,
+                contents: prompt,
+            });
+        }
 
         return response.text || "Could not generate forecast.";
     } catch (error) {

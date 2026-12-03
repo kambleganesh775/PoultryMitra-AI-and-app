@@ -24,7 +24,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-    const { model = 'gemini-2.5-flash-lite', contents, config: genConfig } = body || {};
+    const { model = 'gemini-3.5-flash-lite', contents, config: genConfig } = body || {};
 
     if (!contents) {
       return res.status(400).json({ error: 'Missing contents payload.' });
