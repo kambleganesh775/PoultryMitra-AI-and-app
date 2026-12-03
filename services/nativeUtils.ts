@@ -1,9 +1,31 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+
+interface SecureConfigPlugin {
+  getApiKey(): Promise<{ apiKey: string }>;
+}
+
+const SecureConfig = registerPlugin<SecureConfigPlugin>('SecureConfig');
+
+/**
+ * Retrieves the obfuscated API key from the native Android SecureConfig plugin.
+ * Returns an empty string on web or when not configured.
+ */
+export const getNativeApiKey = async (): Promise<string> => {
+  if (!isNativePlatform()) {
+    return '';
+  }
+  try {
+    const res = await SecureConfig.getApiKey();
+    return res?.apiKey || '';
+  } catch {
+    return '';
+  }
+};
 
 /**
  * Returns true when running inside a native Capacitor Android/iOS container.

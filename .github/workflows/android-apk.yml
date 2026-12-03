@@ -29,7 +29,8 @@ jobs:
         run: npm ci
 
       - name: Build web app & sync Capacitor
-        # Do not bake private API keys into public CI artifacts; users can set their Gemini key in-app (Sidebar -> AI API Key).
+        env:
+          VITE_AI_PROXY_URL: ${{ secrets.AI_PROXY_URL }}
         run: |
           npm run build
           npx cap sync android

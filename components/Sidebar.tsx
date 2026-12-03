@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState } from 'react';
+import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Bird, ThermometerSun, Stethoscope, Calculator, MessageSquareText, TrendingUp, ReceiptIndianRupee, Package, X, Trash2, Download, Upload, Briefcase, ScanLine, FileText, KeyRound } from 'lucide-react';
+import { LayoutDashboard, Bird, ThermometerSun, Stethoscope, Calculator, MessageSquareText, TrendingUp, ReceiptIndianRupee, Package, X, Trash2, Download, Upload, Briefcase, ScanLine, FileText } from 'lucide-react';
 import { AppLogo } from './AppLogo';
 import { dataService } from '../services/db';
 import { isNativePlatform, saveAndShareNativeFile, utf8ToBase64 } from '../services/nativeUtils';
-import { getStoredGeminiApiKey, setStoredGeminiApiKey, hasGeminiApiKey } from '../services/geminiService';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -13,16 +12,6 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
-  const [showApiKeyModal, setShowApiKeyModal] = useState(false);
-  const [apiKeyInput, setApiKeyInput] = useState(() => getStoredGeminiApiKey());
-  const [apiKeyConfigured, setApiKeyConfigured] = useState(() => hasGeminiApiKey());
-
-  const handleSaveApiKey = (e: React.FormEvent) => {
-    e.preventDefault();
-    setStoredGeminiApiKey(apiKeyInput);
-    setApiKeyConfigured(hasGeminiApiKey());
-    setShowApiKeyModal(false);
-  };
   const navItems = [
     { to: "/", icon: <LayoutDashboard size={20} />, label: "Dashboard" },
     { to: "/scanner", icon: <ScanLine size={20} />, label: "Smart Bird Scanner" },
@@ -138,22 +127,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </NavLink>
 
             <button
-                onClick={() => {
-                  setApiKeyInput(getStoredGeminiApiKey());
-                  setShowApiKeyModal(true);
-                }}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg transition-colors hover:bg-orange-800 text-orange-200 hover:text-white text-left"
-            >
-                <span className="flex items-center gap-3">
-                  <KeyRound size={20} />
-                  <span>AI API Key</span>
-                </span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${apiKeyConfigured ? 'bg-green-500/20 text-green-200' : 'bg-yellow-500/20 text-yellow-200'}`}>
-                  {apiKeyConfigured ? 'Set' : 'Missing'}
-                </span>
-            </button>
-
-            <button
                 onClick={handleBackup}
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors hover:bg-orange-800 text-orange-200 hover:text-white text-left"
             >
@@ -183,64 +156,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           v1.2.0 | Built for India 🇮🇳
         </div>
       </div>
-
-      {showApiKeyModal && (
-        <div className="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4">
-          <div className="bg-white text-gray-900 rounded-xl shadow-2xl w-full max-w-md p-5">
-            <div className="flex justify-between items-center mb-3">
-              <h3 className="font-bold text-lg flex items-center gap-2 text-gray-800">
-                <KeyRound size={18} className="text-orange-600" /> Gemini AI API Key
-              </h3>
-              <button
-                onClick={() => setShowApiKeyModal(false)}
-                className="text-gray-400 hover:text-gray-600 p-1"
-                aria-label="Close API key settings"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <p className="text-xs text-gray-600 mb-4">
-              Your key is stored only on this device in local storage and is never uploaded to any server or repository.
-            </p>
-            <form onSubmit={handleSaveApiKey} className="space-y-4">
-              <input
-                type="password"
-                value={apiKeyInput}
-                onChange={(e) => setApiKeyInput(e.target.value)}
-                placeholder="Paste your Gemini API key..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setApiKeyInput('');
-                    setStoredGeminiApiKey('');
-                    setApiKeyConfigured(hasGeminiApiKey());
-                    setShowApiKeyModal(false);
-                  }}
-                  className="px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg"
-                >
-                  Clear
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowApiKeyModal(false)}
-                  className="px-4 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg"
-                >
-                  Save Key
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </>
   );
 };

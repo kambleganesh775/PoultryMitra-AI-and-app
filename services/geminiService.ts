@@ -1,61 +1,56 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import { GoogleGenAI } from "@google/genai";
+import { getNativeApiKey, isNativePlatform } from "./nativeUtils";
 
-const GEMINI_KEY_STORAGE_KEY = 'poultrymitra_gemini_api_key';
-
-// Initialize the AI client lazily to ensure environment variables or user-provided keys are loaded
 let aiClient: GoogleGenAI | null = null;
-let cachedApiKey: string | null = null;
+let cachedNativeKey: string | null = null;
 
-export const getStoredGeminiApiKey = (): string => {
-  try {
-    return (typeof localStorage !== 'undefined' && localStorage.getItem(GEMINI_KEY_STORAGE_KEY)) || '';
-  } catch {
-    return '';
+const getProxyEndpoint = (): string | null => {
+  const configuredProxy = (import.meta.env?.VITE_AI_PROXY_URL || '').trim().replace(/\/+$/, '');
+  if (configuredProxy) {
+    return `${configuredProxy}/api/gemini`;
   }
+  if (!isNativePlatform() && import.meta.env?.MODE !== 'test') {
+    return '/api/gemini';
+  }
+  return null;
 };
 
-export const setStoredGeminiApiKey = (apiKey: string): void => {
-  const trimmed = apiKey.trim();
-  try {
-    if (typeof localStorage !== 'undefined') {
-      if (trimmed) {
-        localStorage.setItem(GEMINI_KEY_STORAGE_KEY, trimmed);
-      } else {
-        localStorage.removeItem(GEMINI_KEY_STORAGE_KEY);
+const getAIClient = async (): Promise<GoogleGenAI> => {
+  if (!aiClient) {
+    if (isNativePlatform()) {
+      if (cachedNativeKey === null) {
+        cachedNativeKey = await getNativeApiKey();
       }
+      if (!cachedNativeKey) {
+        console.error("Gemini API Key is missing in native configuration.");
+      }
+      aiClient = new GoogleGenAI({ apiKey: cachedNativeKey || 'MISSING_KEY' });
+    } else {
+      const testKey = (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) || '';
+      aiClient = new GoogleGenAI({ apiKey: testKey || 'MISSING_KEY' });
     }
-  } catch {
-    // Ignore storage errors
-  }
-  aiClient = null;
-  cachedApiKey = null;
-};
-
-const resolveApiKey = (): string => {
-  return (
-    getStoredGeminiApiKey() ||
-    (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) ||
-    (typeof process !== 'undefined' && process.env?.API_KEY) ||
-    (typeof import.meta.env !== 'undefined' && import.meta.env.VITE_GEMINI_API_KEY) ||
-    (window as any).process?.env?.GEMINI_API_KEY ||
-    (window as any).process?.env?.API_KEY ||
-    ''
-  );
-};
-
-export const hasGeminiApiKey = (): boolean => Boolean(resolveApiKey());
-
-const getAIClient = () => {
-  const key = resolveApiKey();
-  if (!aiClient || cachedApiKey !== key) {
-    if (!key) {
-      console.warn("Gemini API Key is missing. Set it in Sidebar -> AI API Key or .env.");
-    }
-    cachedApiKey = key;
-    aiClient = new GoogleGenAI({ apiKey: key || 'MISSING_KEY' });
   }
   return aiClient;
+};
+
+const generateContent = async (params: { model: string; contents: any; config?: any }): Promise<{ text?: string; candidates?: any[] }> => {
+  const proxyEndpoint = getProxyEndpoint();
+  if (proxyEndpoint) {
+    const res = await fetch(proxyEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || `Proxy request failed (${res.status})`);
+    }
+    return data;
+  }
+
+  const client = await getAIClient();
+  return client.models.generateContent(params);
 };
 
 export interface MarketPriceResult {
@@ -138,7 +133,7 @@ export const askPoultryExpert = async (question: string, attachments: Attachment
     }
     */
 
-    const response = await getAIClient().models.generateContent({
+    const response = await generateContent({
       model,
       contents: { parts },
       config
@@ -199,7 +194,7 @@ export const fetchRealTimePrices = async (breed: string, location: string): Prom
       ? `latest wholesale and retail market prices (in ₹/kg) for ${breed} chicken/poultry in India today state wise`
       : `latest wholesale and retail market prices (in ₹/kg) for ${breed} chicken/poultry in ${location}, India today`;
 
-    const response = await getAIClient().models.generateContent({
+    const response = await generateContent({
       model,
       contents: `Search for the ${searchQuery}. 
       Return the data as a concise Markdown list. 
@@ -264,7 +259,7 @@ export const generateSalesStrategy = async (
       [One short tip to maximize value, e.g. "Sell birds > 1.5kg first"]
     `;
 
-    const response = await getAIClient().models.generateContent({
+    const response = await generateContent({
       model,
       contents: prompt,
       config: {
@@ -321,7 +316,7 @@ export const getWeatherAndBroodingAdvice = async (location: string): Promise<Wea
         }
         `;
 
-        const response = await getAIClient().models.generateContent({
+        const response = await generateContent({
             model,
             contents: prompt,
             config: {
@@ -376,7 +371,7 @@ export const generateBusinessPlan = async (
         4. **📉 Cost Cutting:** One specific tip to reduce Feed cost using local resources in ${location}.
         `;
 
-        const response = await getAIClient().models.generateContent({
+        const response = await generateContent({
             model,
             contents: prompt,
         });
@@ -405,7 +400,7 @@ export const getMarketForecast = async (location: string, breed: string): Promis
         4. **🤝 Buyer Types:** List 3 types of buyers the farmer should contact (e.g. Dhaba, Whole-seller, Retailer) specific to ${breed}.
         `;
 
-        const response = await getAIClient().models.generateContent({
+        const response = await generateContent({
             model,
             contents: prompt,
             config: {

@@ -4,7 +4,7 @@ node_modules/
 # Production build output
 dist/
 
-# Android binaries and signing keystores (never commit compiled APKs or keys)
+# Android binaries & signing keys (never commit APKs/keystores to public repos)
 *.apk
 *.aab
 *.jks

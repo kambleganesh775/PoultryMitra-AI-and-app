@@ -39,12 +39,17 @@
    ```bash
    npm install
    ```
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and set your Gemini API key:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   VITE_GEMINI_API_KEY=your_gemini_api_key_here
-   ```
+### Configure Environment Variables
+Copy `.env.example` to `.env`:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+# Recommended for public APK distribution (keeps zero API keys inside the APK):
+VITE_AI_PROXY_URL=
+```
+* **Web (`npm run dev` & Vercel):** Calls are routed securely through `/api/gemini` ([`api/gemini.ts`](api/gemini.ts)) so your `GEMINI_API_KEY` stays server-side and is never exposed in browser JavaScript.
+* **Android APK:**
+  * With `VITE_AI_PROXY_URL` set (e.g. `https://your-app.vercel.app`), the APK routes AI requests through your Vercel backend with **zero API keys embedded in the APK**.
+  * Without `VITE_AI_PROXY_URL` (local/private APK build), `android/app/build.gradle` encodes your local `.env` key with a per-build XOR mask into native `SecureConfigPlugin` so plain-text keys are never written into `dist/` JS assets. `*.apk` files are ignored by Git so keys are never pushed to public GitHub.
 3. **Run the development server:**
    ```bash
    npm run dev
@@ -58,19 +63,19 @@
 
 ## 📱 Android App & APK Guide
 
-Compiled `.apk` files are excluded from Git (`.gitignore`) so private API keys from `.env` are never published in public repositories. In-app, users can also set their own Gemini API key locally via **Sidebar → AI API Key**.
+> **Security Note:** Compiled `.apk` binaries are excluded from Git (`*.apk` in `.gitignore`) so local keys are never exposed in public repositories. For public APK distribution, deploy the included Vercel backend ([`api/gemini.ts`](api/gemini.ts)) and set `VITE_AI_PROXY_URL`.
 
-### Install on an Android Phone After Building
-* Transfer the generated `PoultryMitra-AI.apk` (`android/app/build/outputs/apk/debug/app-debug.apk`) to your Android device and open it to install, **or**
+### Install the Pre-Built APK on an Android Phone
+* Transfer `PoultryMitra-AI.apk` to your Android device and open it to install, **or**
 * Connect your phone with **USB Debugging** enabled and run:
   ```powershell
   adb install -r PoultryMitra-AI.apk
   ```
 
-### Build the APK Locally
+### Rebuild the APK Locally
 Requires **Java 21 (JDK)** and **Android SDK (Platform 36 & Build-Tools 36.0.0)**.
 
-* **Windows one-command build** (builds web assets, syncs Capacitor, runs Gradle `assembleDebug`, and writes `PoultryMitra-AI.apk` locally):
+* **Windows one-command build** (builds web assets, syncs Capacitor, runs Gradle `assembleDebug`, and updates `PoultryMitra-AI.apk`):
   ```powershell
   npm run android:apk
   ```
@@ -89,7 +94,7 @@ Requires **Java 21 (JDK)** and **Android SDK (Platform 36 & Build-Tools 36.0.0)*
   ```
 
 ### Automated APK Builds (GitHub Actions)
-The workflow in [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml) builds `app-debug.apk` on pushes to `main`/`master` or manual dispatch without baking private API keys into public artifacts. Users configure their Gemini API key directly in-app (**Sidebar → AI API Key**).
+The workflow in [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml) automatically builds `app-debug.apk` on pushes to `main`/`master` or manual dispatch. Add `GEMINI_API_KEY` to your repository **Settings → Secrets and variables → Actions** before running the workflow.
 
 ---
 

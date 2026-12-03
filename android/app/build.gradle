@@ -1,8 +1,51 @@
+import java.security.SecureRandom
+
 apply plugin: 'com.android.application'
+
+def loadEnvGeminiKey = {
+    def envFile = rootProject.file('../.env')
+    if (!envFile.exists()) return ""
+    def geminiKey = ""
+    def viteKey = ""
+    def proxyUrl = ""
+    envFile.eachLine { line ->
+        def trimmed = line.trim()
+        if (!trimmed || trimmed.startsWith('#')) return
+        if (trimmed.startsWith('GEMINI_API_KEY=')) {
+            geminiKey = trimmed.substring('GEMINI_API_KEY='.length()).trim().replaceAll('^["\']|["\']$', '')
+        } else if (trimmed.startsWith('VITE_GEMINI_API_KEY=')) {
+            viteKey = trimmed.substring('VITE_GEMINI_API_KEY='.length()).trim().replaceAll('^["\']|["\']$', '')
+        } else if (trimmed.startsWith('VITE_AI_PROXY_URL=')) {
+            proxyUrl = trimmed.substring('VITE_AI_PROXY_URL='.length()).trim().replaceAll('^["\']|["\']$', '')
+        }
+    }
+    // When a backend proxy URL is configured, omit the key from the APK completely
+    if (proxyUrl) return ""
+    def resolved = geminiKey ?: viteKey
+    if (resolved == 'your_gemini_api_key_here') return ""
+    return resolved
+}
+
+def rawGeminiKey = loadEnvGeminiKey()
+def keyBytes = rawGeminiKey ? rawGeminiKey.getBytes("UTF-8") : new byte[0]
+def rng = new SecureRandom()
+def encBytes = []
+def maskBytes = []
+for (int i = 0; i < keyBytes.length; i++) {
+    int mask = rng.nextInt(254) + 1
+    int enc = (keyBytes[i] & 0xFF) ^ mask
+    maskBytes << mask
+    encBytes << enc
+}
+def encLiteral = encBytes ? "new int[]{${encBytes.join(',')}}" : "new int[]{}"
+def maskLiteral = maskBytes ? "new int[]{${maskBytes.join(',')}}" : "new int[]{}"
 
 android {
     namespace = "com.poultrymitra.ai"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        buildConfig true
+    }
     defaultConfig {
         applicationId "com.poultrymitra.ai"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -10,6 +53,8 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "int[]", "PM_K_DATA", encLiteral
+        buildConfigField "int[]", "PM_K_MASK", maskLiteral
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
