@@ -28,17 +28,28 @@ def loadEnvGeminiKey = {
 
 def rawGeminiKey = loadEnvGeminiKey()
 def keyBytes = rawGeminiKey ? rawGeminiKey.getBytes("UTF-8") : new byte[0]
+def pkgSalt = "com.poultrymitra.ai".getBytes("UTF-8")
 def rng = new SecureRandom()
-def encBytes = []
-def maskBytes = []
+def splitIndex = (int) Math.ceil(keyBytes.length / 2.0d)
+def encA = []
+def maskA = []
+def encB = []
+def maskB = []
 for (int i = 0; i < keyBytes.length; i++) {
-    int mask = rng.nextInt(254) + 1
-    int enc = (keyBytes[i] & 0xFF) ^ mask
-    maskBytes << mask
-    encBytes << enc
+    int m = rng.nextInt(254) + 1
+    int s = pkgSalt[i % pkgSalt.length] & 0xFF
+    int b = (keyBytes[i] & 0xFF) ^ m ^ s
+    int rot = (i % 5) + 1
+    int rotated = ((b << rot) | (b >>> (8 - rot))) & 0xFF
+    if (i < splitIndex) {
+        maskA << m
+        encA << rotated
+    } else {
+        maskB << m
+        encB << rotated
+    }
 }
-def encLiteral = encBytes ? "new int[]{${encBytes.join(',')}}" : "new int[]{}"
-def maskLiteral = maskBytes ? "new int[]{${maskBytes.join(',')}}" : "new int[]{}"
+def toArrayLiteral = { list -> list ? "new int[]{${list.join(',')}}" : "new int[]{}" }
 
 android {
     namespace = "com.poultrymitra.ai"
@@ -53,8 +64,10 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField "int[]", "PM_K_DATA", encLiteral
-        buildConfigField "int[]", "PM_K_MASK", maskLiteral
+        buildConfigField "int[]", "PM_S1_D", toArrayLiteral(encA)
+        buildConfigField "int[]", "PM_S1_M", toArrayLiteral(maskA)
+        buildConfigField "int[]", "PM_S2_D", toArrayLiteral(encB)
+        buildConfigField "int[]", "PM_S2_M", toArrayLiteral(maskB)
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -63,8 +76,9 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

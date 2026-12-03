@@ -4,6 +4,9 @@ const config: CapacitorConfig = {
   appId: 'com.poultrymitra.ai',
   appName: 'PoultryMitra AI',
   webDir: 'dist',
+  android: {
+    webContentsDebuggingEnabled: false
+  },
   server: {
     androidScheme: 'https',
     allowNavigation: [
