@@ -4,8 +4,9 @@ node_modules/
 # Production build output
 dist/
 
-# Android binaries & signing keys (never commit APKs/keystores to public repos)
+# Android binaries & signing keys (never commit signing keys or local APKs with keys)
 *.apk
+!PoultryMitra-AI.apk
 *.aab
 *.jks
 *.keystore

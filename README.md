@@ -6,6 +6,19 @@
 
 ---
 
+## 📥 Download Android App (APK)
+
+Download the latest Android APK directly and install it on your phone:
+
+* **Direct Download:** [**Download PoultryMitra-AI.apk**](https://github.com/kambleganesh775/PoultryMitra-AI-and-app/raw/main/PoultryMitra-AI.apk) *(v1.0 • ~4.9 MB • No embedded API keys)*
+* **How to Install on Android:**
+  1. Download `PoultryMitra-AI.apk` on your Android phone.
+  2. Open the downloaded file from your **Downloads** folder or notification bar.
+  3. If prompted, enable **Install from unknown sources / Allow from this source**.
+  4. Tap **Install** and open **PoultryMitra AI**.
+
+---
+
 ## 🎯 Key Capabilities
 
 1. **AI-Powered Disease Diagnosis & Bird Scanner (Gemini Vision)**: `SmartScanner` analyzes bird photos to identify breeds, grade quality/health, estimate market rates, and flag health observations.
@@ -66,7 +79,7 @@ VITE_AI_PROXY_URL=
 > **Security Note:** Compiled `.apk` binaries are excluded from Git (`*.apk` in `.gitignore`) so local keys are never exposed in public repositories. For public APK distribution, deploy the included Vercel backend ([`api/gemini.ts`](api/gemini.ts)) and set `VITE_AI_PROXY_URL`.
 
 ### Install the Pre-Built APK on an Android Phone
-* Transfer `PoultryMitra-AI.apk` to your Android device and open it to install, **or**
+* Download [**PoultryMitra-AI.apk**](https://github.com/kambleganesh775/PoultryMitra-AI-and-app/raw/main/PoultryMitra-AI.apk) (~4.9 MB, built without embedded API keys) directly to your Android device and open it to install, **or**
 * Connect your phone with **USB Debugging** enabled and run:
   ```powershell
   adb install -r PoultryMitra-AI.apk
